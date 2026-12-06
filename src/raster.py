@@ -42,3 +42,35 @@ for mood in ("hello", "wave", "lantern", "oops", "snooze"):
     for s in (256, 512):
         png(f"mascot/pip-{mood}.svg", f"{DIST}/mascot/pip-{mood}-{s}.png", s)
         png(f"mascot/pip-{mood}-on-light.svg", f"{DIST}/mascot/pip-{mood}-on-light-{s}.png", s)
+
+# The Plymouth theme: the script and .plymouth file from plymouth/pinniped/,
+# with its images rendered at 3x so the script can scale them down for any screen.
+import tempfile
+from glyphs import glyph
+from tokens import ABYSS, CONTROL, FOAM, KELP, LANTERN, LINE
+
+PLY = f"{DIST}/plymouth/pinniped"
+os.makedirs(PLY, exist_ok=True)
+for f in ("pinniped.plymouth", "pinniped.script"):
+    shutil.copy(os.path.join(ROOT, "plymouth", "pinniped", f), PLY)
+
+def svg_png(svg, out, w):
+    with tempfile.NamedTemporaryFile("w", suffix=".svg", delete=False) as t:
+        t.write(svg.replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" ', 1))
+    try:
+        png(t.name, out, w)
+    finally:
+        os.unlink(t.name)
+
+svg_png(glyph("A", 512, bg=ABYSS), f"{PLY}/mark.png", 512)
+WAVE = "M4 12q10-9 20 0t20 0 20 0 20 0 20 0 20 0 20 0 20 0"
+FRAMES, LIT = 32, 48
+for i in range(FRAMES):
+    a = -LIT + i * (168 + LIT) / FRAMES
+    svg_png(f'<svg width="168" height="20" viewBox="0 0 168 20"><path d="{WAVE}" fill="none" stroke="{LINE}" stroke-width="5" stroke-linecap="round"/>'
+            f'<clipPath id="c"><rect x="{a:.2f}" width="{LIT + 4}" height="20"/></clipPath>'
+            f'<path clip-path="url(#c)" d="{WAVE}" fill="none" stroke="{KELP}" stroke-width="5" stroke-linecap="round"/></svg>',
+            f"{PLY}/swell-{i}.png", 504)
+svg_png(f'<svg width="334" height="62" viewBox="0 0 334 62"><rect x="1.5" y="1.5" width="331" height="59" rx="14.5" fill="none" stroke="{LANTERN}" stroke-width="3"/>'
+        f'<rect x="6" y="6" width="322" height="50" rx="10" fill="{ABYSS}" stroke="{CONTROL}" stroke-width="2"/></svg>', f"{PLY}/entry.png", 1002)
+svg_png(f'<svg width="14" height="14" viewBox="0 0 14 14"><circle cx="7" cy="7" r="5" fill="{FOAM}"/></svg>', f"{PLY}/bullet.png", 42)

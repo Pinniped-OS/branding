@@ -18,6 +18,7 @@ one place. To see every asset on one page, open [`preview.html`](preview.html).
 | [`badges/`](badges/) | README badges: one per seal, device status, and cosign signing |
 | [`social/`](social/) | The 1200×630 social card for link previews |
 | [`tokens/`](tokens/) | Design tokens as [JSON](tokens/tokens.json) (W3C design tokens format) and [CSS custom properties](tokens/tokens.css) |
+| [`plymouth/`](plymouth/) | The Plymouth boot theme: the mark over an indeterminate swell, and a passphrase prompt. Releases carry it with its rendered images |
 | [`fonts/`](fonts/) | Sora, the wordmark and heading face (SIL Open Font License) |
 | [`design/`](design/) | Mock-up boards: the token sheet, the mark, the seals, and boot, desktop, phone, update and website screens |
 | [`src/`](src/) | The generators: plain Python 3.12+, standard library only |
@@ -71,7 +72,7 @@ Colour marks a seal and nothing else.
 ```sh
 python3 src/export.py   # the SVGs, tokens/ and preview.html
 python3 src/design.py   # design/
-python3 src/raster.py   # dist/: PNG icons, favicon.ico, the social card and Pip as PNG (needs rsvg-convert)
+python3 src/raster.py   # dist/: PNG icons, favicon.ico, the social card, Pip, and the Plymouth theme (needs rsvg-convert)
 ```
 
 CI runs the first two and fails if the committed files differ from what the
