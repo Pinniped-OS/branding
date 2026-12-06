@@ -1,0 +1,43 @@
+"""Rasterise the SVG sources into dist/: PNG app icons, favicon.ico, the social card and Pip.
+
+Needs rsvg-convert (librsvg). CI runs this and publishes dist/ with each release;
+the PNGs aren't committed, because their bytes depend on the librsvg version.
+"""
+import os, shutil, struct, subprocess, sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DIST = os.path.join(ROOT, "dist")
+
+def png(src, out, w, h=None):
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    cmd = ["rsvg-convert", "-w", str(w)] + (["-h", str(h)] if h else []) + ["-o", out, os.path.join(ROOT, src)]
+    subprocess.run(cmd, check=True)
+    print(os.path.relpath(out, ROOT))
+
+def ico(pngs, out):
+    """An ICO that stores each size as PNG, which every current browser and OS reads."""
+    data = [open(p, "rb").read() for p in pngs]
+    sizes = [struct.unpack(">II", d[16:24]) for d in data]
+    head = struct.pack("<HHH", 0, 1, len(data))
+    off = 6 + 16 * len(data)
+    entries = b""
+    for (w, h), d in zip(sizes, data):
+        entries += struct.pack("<BBBBHHII", w % 256, h % 256, 0, 0, 1, 32, len(d), off)
+        off += len(d)
+    open(out, "wb").write(head + entries + b"".join(data))
+    print(os.path.relpath(out, ROOT))
+
+if not shutil.which("rsvg-convert"):
+    sys.exit("rsvg-convert not found: install librsvg2-tools (Fedora) or librsvg2-bin (Debian, Ubuntu)")
+shutil.rmtree(DIST, ignore_errors=True)
+for s in (16, 24, 32, 48, 64, 128, 256, 512):
+    src = "logo/app-icon-small.svg" if s <= 24 else "logo/app-icon.svg"
+    png(src, f"{DIST}/icons/pinniped-os-{s}.png", s)
+fav = []
+for s in (16, 32, 48):
+    p = f"{DIST}/favicon/favicon-{s}.png"; png("logo/favicon.svg", p, s); fav.append(p)
+ico(fav, f"{DIST}/favicon.ico")
+png("social/card.svg", f"{DIST}/social/card.png", 1200, 630)
+for mood in ("hello", "wave", "lantern", "oops", "snooze"):
+    for s in (256, 512):
+        png(f"mascot/pip-{mood}.svg", f"{DIST}/mascot/pip-{mood}-{s}.png", s)
