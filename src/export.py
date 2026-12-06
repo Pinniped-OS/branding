@@ -42,6 +42,7 @@ def lockup(fg, os_, **kw):
 save("logo/lockup.svg", lockup("#EAF4F1", "#6FC3B5"), "Pinniped OS")
 save("logo/lockup-on-light.svg", lockup("#0C2A30", "#1F6B62", ac="#B5680A"), "Pinniped OS")
 for p in POSES: save(f"mascot/pip-{p}.svg", pip(p, 480), f"Pip, {POSES[p][0].lower()}")
+for p in POSES: save(f"mascot/pip-{p}-on-light.svg", pip(p, 480, light=True), f"Pip, {POSES[p][0].lower()}, for light backgrounds")
 for v in V: save(f"variants/{v}.svg", face(v, 256), f"Pinniped OS {V[v][0]}")
 L = lambda svg, w, h: svg.replace("<svg ", f'<svg width="{w}" height="{h}" ', 1)
 save("wallpapers/kelp-forest-day.svg", L(wallpaper(mode="day", fill=False), 2880, 1800), "Kelp forest, day")

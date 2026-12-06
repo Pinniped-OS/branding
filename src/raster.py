@@ -41,3 +41,4 @@ png("social/card.svg", f"{DIST}/social/card.png", 1200, 630)
 for mood in ("hello", "wave", "lantern", "oops", "snooze"):
     for s in (256, 512):
         png(f"mascot/pip-{mood}.svg", f"{DIST}/mascot/pip-{mood}-{s}.png", s)
+        png(f"mascot/pip-{mood}-on-light.svg", f"{DIST}/mascot/pip-{mood}-on-light-{s}.png", s)
