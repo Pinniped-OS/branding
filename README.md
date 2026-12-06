@@ -33,6 +33,9 @@ community's voice (website, first boot, empty states).
 - **Wordmark:** Sora Bold with "OS" in Sora Regular. The lockups are drawn as outlines, so they need no font installed.
 - **Don't:** rotate it, stretch it, recolour the eye, or set it on a busy ground.
 
+The full rules for the mark, seals, Pip, colour, type and voice are in
+[GUIDELINES.md](GUIDELINES.md).
+
 ## Seals
 
 | Badge | Seal | Image |
