@@ -1,0 +1,6 @@
+__pycache__/
+# Local design-canvas tooling: boards and layout for the canvas, not published here.
+src/project/
+src/idx.py
+src/full.json
+src/marks.py
