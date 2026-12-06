@@ -61,7 +61,7 @@ ident = f'''<div style="width: 1280px; min-height: 1340px; box-sizing: border-bo
 {rule("The eye.", "Lantern on dark grounds, deep amber #B5680A on light ones, Abyss on colour tiles. Lantern is kept for the eye, primary actions and focus; Pip's lantern and the Lantern app icon are the only other uses.")}
 {rule("The swell.", "Two and a half waves, centred under the P. The stem stops short of the water.")}
 {rule("Type.", "The wordmark is Sora Bold with OS in Sora Regular. Sora also sets headings; Inter sets everything else; JetBrains Mono sets tags and commands.")}
-{rule("Use.", "The artwork is meant to share the code's MIT licence; branding/ needs its own LICENSE file before that is true. Not affiliated with other projects called Pinniped or Harbor.")}</div>
+{rule("Use.", "The artwork is CC BY-SA 4.0 and the code MIT; the name and the mark follow TRADEMARKS.md. Not affiliated with other projects called Pinniped or Harbor.")}</div>
 </div></div>'''
 open("project/Identity.dc.html", "w").write(page("Spyhop mark identity sheet", 1280, 1340, ident, fonts=FONTS))
 
