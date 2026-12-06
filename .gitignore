@@ -4,3 +4,4 @@ src/project/
 src/idx.py
 src/full.json
 src/marks.py
+dist/

@@ -50,8 +50,49 @@ save("wallpapers/kelp-forest-day-portrait.svg", L(wallpaper(mode="day", portrait
 save("wallpapers/kelp-forest-night-portrait.svg", L(wallpaper(portrait=True, fill=False), 1080, 2340), "Kelp forest, night, for phones")
 for v in ("ringed", "hooded", "leopard"): save(f"wallpapers/kelp-forest-{v}.svg", L(wallpaper(vfill(v), fill=False), 2880, 1800), f"Kelp forest, {V[v][0]} tint")
 
+# The app icon with the small cut, for 24px and below.
+save("logo/app-icon-small.svg", f'<svg width="256" height="256" viewBox="0 0 256 256"><rect width="256" height="256" rx="60" fill="#071C21"/><g transform="translate(28 28) scale(2.0833)">' + re.search(r"<svg[^>]*>(.*)</svg>", glyph("S", 96)).group(1) + "</g></svg>", "Pinniped OS app icon, small-size cut")
+
+import tokens as TK
+from tokens_out import write as write_tokens
+write_tokens(OUT)
+
+# README badges. Live text in a monospace stack, like shields.io badges, so they stay editable;
+# JetBrains Mono and most fallbacks advance 0.6em per character.
+def badge(left, right, bg, fg, border=None, style="solid"):
+    cw, pad, h = 7.2, 9, 24
+    lw, rw = pad * 2 + len(left) * cw, pad * 2 + len(right) * cw
+    w = lw + rw
+    dash = {"dashed": ' stroke-dasharray="4 3"', "dotted": ' stroke-dasharray="1.5 2.5" stroke-linecap="round"'}.get(style, "")
+    edge = (f'<path d="M{lw:.1f} 0.75H{w - 6:.1f}a5.25 5.25 0 0 1 5.25 5.25v12a5.25 5.25 0 0 1-5.25 5.25H{lw:.1f}" fill="none" stroke="{border}" stroke-width="1.5"{dash}/>' if border else "")
+    font = "font-family=\"'JetBrains Mono', ui-monospace, 'DejaVu Sans Mono', monospace\" font-size=\"12\""
+    return (f'<svg width="{w:.0f}" height="{h}" viewBox="0 0 {w:.1f} {h}"><clipPath id="r"><rect width="{w:.1f}" height="{h}" rx="6"/></clipPath>'
+            f'<g clip-path="url(#r)"><rect width="{lw:.1f}" height="{h}" fill="{TK.SHOAL}"/><rect x="{lw:.1f}" width="{rw:.1f}" height="{h}" fill="{bg}"/></g>{edge}'
+            f'<g {font}><text x="{pad}" y="16" fill="{TK.FOAM}">{left}</text><text x="{lw + pad:.1f}" y="16" fill="{fg}" font-weight="600">{right}</text></g></svg>')
+for v in V:
+    save(f"badges/{v}.svg", badge("pinniped", v, TK.ABYSS, TK.vtext(v), TK.CONTROL), f"pinniped: {v}")
+for k, (label, fill, text, bd, sty) in TK.STATUS.items():
+    clear = fill == "transparent"
+    save(f"badges/status-{k}.svg", badge("device", label[0].lower() + label[1:], TK.ABYSS if clear else fill, text, bd if clear else None, sty), f"device: {label[0].lower() + label[1:]}")
+save("badges/signed-cosign.svg", badge("signed", "cosign", TK.KELP, TK.ABYSS), "signed: cosign")
+
+# The social card, 1200 x 630, for link previews. All text is outlined so it rasterises the same anywhere.
+def nest(svg, x, y, w):
+    vb = re.search(r'viewBox="([^"]+)"', svg).group(1); vw, vh = (float(n) for n in vb.split()[2:])
+    body = re.search(r"<svg[^>]*>(.*)</svg>", svg, re.S).group(1)
+    return f'<svg x="{x}" y="{y}" width="{w}" height="{w * vh / vw:.1f}" viewBox="{vb}">{body}</svg>'
+wm_a, wm_x = outline("Pinniped ", 700, 96, 340, size=76, track=-1.52)
+wm_b, _ = outline("OS", 400, wm_x, 340, size=76, track=-1.52)
+tag, _ = outline("At home on every shore.", 400, 98, 410, size=36, track=0)
+waves = "".join(f'<path d="M0 {y}q75-{a} 150 0t150 0 150 0 150 0 150 0 150 0 150 0 150 0V630H0z" fill="{TK.SEA_GREEN}" opacity="{o}"/>' for y, a, o in ((524, 28, .35), (572, 24, .6)))
+save("social/card.svg",
+     f'<svg width="1200" height="630" viewBox="0 0 1200 630"><defs><linearGradient id="g" x1="0" y1="0" x2="0.34" y2="1"><stop offset="0" stop-color="{TK.KELP_NIGHT}"/><stop offset="1" stop-color="{TK.ABYSS}"/></linearGradient></defs>'
+     f'<rect width="1200" height="630" fill="url(#g)"/>{waves}{nest(glyph("A", 144), 96, 108, 144)}'
+     f'<path d="{wm_a}" fill="{TK.FOAM}"/><path d="{wm_b}" fill="{TK.KELP}"/><path d="{tag}" fill="{TK.SPRAY}"/>'
+     f'{nest(pip("hello", 460), 704, 273, 460)}</svg>', "Pinniped OS: at home on every shore")
+
 # preview.html: every exported file on one page, plus links to the design boards.
-SECTIONS = (("Logo", "logo"), ("Pip", "mascot"), ("Seals", "variants"), ("Wallpapers", "wallpapers"))
+SECTIONS = (("Logo", "logo"), ("Pip", "mascot"), ("Seals", "variants"), ("Badges", "badges"), ("Social card", "social"), ("Wallpapers", "wallpapers"))
 def fig(path):
     light = "on-light" in path or "abyss" in path
     return f'<figure{' class="l"' if light else ""}><img src="{path}" alt=""><figcaption>{path}</figcaption></figure>'
