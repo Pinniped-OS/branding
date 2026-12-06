@@ -1,0 +1,143 @@
+// Pinniped OS boot splash.
+//
+// The mark on Abyss, with an indeterminate swell under it: a short lit stretch
+// travels along the swell for as long as boot takes. There is no progress bar,
+// because boot progress isn't known. The images (mark.png, swell-N.png,
+// entry.png, bullet.png) are rendered from src/raster.py in the branding repo.
+
+Window.SetBackgroundTopColor(0.027, 0.110, 0.129);     // Abyss #071C21
+Window.SetBackgroundBottomColor(0.027, 0.110, 0.129);
+
+W = Window.GetWidth();
+H = Window.GetHeight();
+X = Window.GetX();
+Y = Window.GetY();
+
+// Size everything from the shorter side, so phones in portrait and TVs both work.
+size = Math.Int(Math.Min(W, H) * 0.16);
+if (size < 96) size = 96;
+if (size > 224) size = 224;
+unit = size / 104;      // the Boot mock-up draws the mark at 104px
+
+// The mark, a little above centre.
+mark.image = Image("mark.png").Scale(size, size);
+mark.sprite = Sprite(mark.image);
+mark.x = X + W / 2 - size / 2;
+mark.y = Y + H / 2 - size * 0.75;
+mark.sprite.SetPosition(mark.x, mark.y, 10);
+
+// The swell: SWELL_FRAMES frames, the lit stretch a step further along in each.
+SWELL_FRAMES = 32;
+swell.w = Math.Int(168 * unit);
+swell.h = Math.Int(20 * unit);
+for (i = 0; i < SWELL_FRAMES; i++)
+  swell.frames[i] = Image("swell-" + i + ".png").Scale(swell.w, swell.h);
+swell.sprite = Sprite(swell.frames[0]);
+swell.x = X + W / 2 - swell.w / 2;
+swell.y = mark.y + size + 22 * unit;
+swell.sprite.SetPosition(swell.x, swell.y, 10);
+
+// What the system is doing, in Haze under the swell.
+mode = Plymouth.GetMode();
+if (mode == "shutdown") words = "Shutting down";
+else if (mode == "reboot") words = "Restarting";
+else if (mode == "updates" || mode == "system-upgrade" || mode == "firmware-upgrade") words = "Installing updates";
+else words = "Starting Pinniped OS";
+status.image = Image.Text(words, 0.616, 0.741, 0.722);  // Haze #9DBDB8
+status.sprite = Sprite(status.image);
+status.sprite.SetPosition(X + W / 2 - status.image.GetWidth() / 2, swell.y + swell.h + 18 * unit, 10);
+
+message.sprite = Sprite();
+message.sprite.SetPosition(X, swell.y + swell.h + 48 * unit, 10);
+
+global.state = "normal";
+global.tick = 0;
+global.frame = 0;
+
+fun refresh_callback ()
+  {
+    global.tick++;
+    if (global.state == "normal" && global.tick % 2 == 0)
+      {
+        global.frame = (global.frame + 1) % SWELL_FRAMES;
+        swell.sprite.SetImage(swell.frames[global.frame]);
+      }
+  }
+Plymouth.SetRefreshFunction(refresh_callback);
+
+// The passphrase prompt: an entry with a Control border and a Lantern focus
+// ring, Foam bullets, and the prompt in Foam above it.
+fun dialog_setup ()
+  {
+    local.entry;
+    entry.w = Math.Int(334 * unit);
+    entry.h = Math.Int(62 * unit);
+    entry.image = Image("entry.png").Scale(entry.w, entry.h);
+    entry.sprite = Sprite(entry.image);
+    entry.x = X + W / 2 - entry.w / 2;
+    entry.y = swell.y;
+    entry.sprite.SetPosition(entry.x, entry.y, 20);
+    global.dialog.entry = entry;
+    global.dialog.bullet_size = Math.Int(14 * unit);
+    global.dialog.bullet_image = Image("bullet.png").Scale(global.dialog.bullet_size, global.dialog.bullet_size);
+    global.dialog.prompt.sprite = Sprite();
+  }
+
+fun dialog_opacity (opacity)
+  {
+    dialog.entry.sprite.SetOpacity(opacity);
+    dialog.prompt.sprite.SetOpacity(opacity);
+    for (index = 0; dialog.bullet[index]; index++)
+      dialog.bullet[index].sprite.SetOpacity(opacity);
+  }
+
+fun display_normal_callback ()
+  {
+    global.state = "normal";
+    if (global.dialog)
+      dialog_opacity(0);
+    swell.sprite.SetOpacity(1);
+    status.sprite.SetOpacity(1);
+  }
+
+fun display_password_callback (prompt, bullets)
+  {
+    global.state = "password";
+    if (!global.dialog)
+      dialog_setup();
+    else
+      dialog_opacity(1);
+    swell.sprite.SetOpacity(0);
+    status.sprite.SetOpacity(0);
+
+    text = Image.Text(prompt, 0.918, 0.957, 0.945);      // Foam #EAF4F1
+    dialog.prompt.sprite.SetImage(text);
+    dialog.prompt.sprite.SetPosition(X + W / 2 - text.GetWidth() / 2, dialog.entry.y - text.GetHeight() - 10 * unit, 20);
+
+    step = dialog.bullet_size * 1.5;
+    max_bullets = Math.Int((dialog.entry.w - 36 * unit) / step);
+    for (index = 0; dialog.bullet[index] || index < max_bullets; index++)
+      {
+        if (!dialog.bullet[index])
+          {
+            dialog.bullet[index].sprite = Sprite(dialog.bullet_image);
+            dialog.bullet[index].sprite.SetPosition(dialog.entry.x + 18 * unit + index * step,
+                                                    dialog.entry.y + dialog.entry.h / 2 - dialog.bullet_size / 2, 21);
+          }
+        if (index < bullets && index < max_bullets)
+          dialog.bullet[index].sprite.SetOpacity(1);
+        else
+          dialog.bullet[index].sprite.SetOpacity(0);
+      }
+  }
+
+Plymouth.SetDisplayNormalFunction(display_normal_callback);
+Plymouth.SetDisplayPasswordFunction(display_password_callback);
+
+fun message_callback (text)
+  {
+    image = Image.Text(text, 0.616, 0.741, 0.722);
+    message.sprite.SetImage(image);
+    message.sprite.SetX(X + W / 2 - image.GetWidth() / 2);
+  }
+Plymouth.SetMessageFunction(message_callback);

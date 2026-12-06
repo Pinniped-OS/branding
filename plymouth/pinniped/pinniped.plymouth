@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Pinniped OS
+Description=The Pinniped OS mark over an indeterminate swell
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/pinniped
+ScriptFile=/usr/share/plymouth/themes/pinniped/pinniped.script
