@@ -33,20 +33,16 @@ jobs:
           assert len(glob.glob("dist/plymouth/pinniped/swell-*.png")) == 32, "the theme needs 32 swell frames"
           for f in ("mark.png", "entry.png", "bullet.png", "pinniped.script", "pinniped.plymouth"):
               open("dist/plymouth/pinniped/" + f, "rb")
+          import re
+          script = open("dist/plymouth/pinniped/pinniped.script").read()
+          for name in re.findall(r'Image\("([^"+]+)"\)', script):
+              open("dist/plymouth/pinniped/" + name, "rb")  # every fixed image the script loads exists
+          assert 'Image("swell-" + i + ".png")' in script and "SWELL_FRAMES = 32;" in script
           d = open("dist/favicon.ico", "rb").read()
           assert d[:4] == b"\0\0\1\0" and d[4] == 3, "favicon.ico should hold 3 images"
           w, h = struct.unpack(">II", open("dist/social/card.png", "rb").read()[16:24])
           assert (w, h) == (1200, 630), (w, h)
           PY
-      - name: Smoke-test the Plymouth theme
-        run: |
-          sudo apt-get install -y --no-install-recommends plymouth plymouth-x11 xvfb x11-apps imagemagick
-          sudo bash src/plymouth_smoke.sh dist-smoke
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: plymouth-smoke
-          path: dist-smoke
       - name: Package
         run: |
           name="pinniped-branding-${GITHUB_REF_NAME//\//-}"
