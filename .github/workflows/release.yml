@@ -41,7 +41,7 @@ jobs:
       - name: Smoke-test the Plymouth theme
         run: |
           sudo apt-get install -y --no-install-recommends plymouth plymouth-x11 xvfb x11-apps imagemagick
-          sudo -E bash src/plymouth_smoke.sh dist-smoke
+          sudo bash src/plymouth_smoke.sh dist-smoke
       - uses: actions/upload-artifact@v4
         if: always()
         with:
