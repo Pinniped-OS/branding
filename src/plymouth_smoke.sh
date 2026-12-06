@@ -17,7 +17,7 @@ xvfb=$!
 export DISPLAY=:99
 sleep 2
 tty_dev=/dev/tty1; [ -e "$tty_dev" ] || tty_dev=/dev/console
-plymouthd --no-daemon --debug-file="$log" --mode=boot --tty="$tty_dev" &
+plymouthd --no-daemon --ignore-serial-consoles --debug-file="$log" --mode=boot --tty="$tty_dev" &
 ply=$!
 sleep 2
 plymouth show-splash
@@ -27,6 +27,7 @@ has() {  # has FILE HEX: the screenshot contains that colour
     convert "$out/$1.png" -format %c histogram:info:- | grep -qi "$2" || { echo "$1.png has no $2" >&2; return 1; }
 }
 shot splash
+ls -l "$out" >&2; grep -iE "renderer|plugin|theme|x11|display" "$log" 2>/dev/null | head -20 >&2 || true
 plymouth ask-for-password --prompt="Passphrase for the disk" --command=true &
 sleep 2
 plymouth display-message --text="Checking the disk" || true
