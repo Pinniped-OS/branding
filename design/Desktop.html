@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harbor desktop and terminal</title>
+
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+body{margin:0}
+a{color:#6FC3B5}a:hover{color:#EAF4F1}
+:focus-visible{outline:3px solid #F2A541;outline-offset:2px}button{cursor:pointer}
+</style>
+</helmet>
+<div style="width: 1280px; display: flex; flex-direction: column; gap: 10px; background: #0C2A30; font-family: Inter, system-ui, sans-serif"><div style="height: 30px; display: flex; flex-wrap: wrap; align-items: center; align-content: center; gap: 4px 12px"><span style="display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: #D5E6E2; border: 1.5px dashed #D5E6E2; border-radius: 999px; padding: 3px 12px">Proposed design, not in the images yet</span><span style="font-size: 13px; color: #B7D2CD">fastfetch, its logo and the wallpaper aren't in the image yet; no tracking issue</span></div><div style="width: 1280px; height: 800px; position: relative; overflow: hidden; background: #0C2A30; color: #FFF; font-family: Inter, system-ui, sans-serif"><svg aria-hidden="true" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" style="position: absolute; inset: 0; width: 100%; height: 100%"><defs><linearGradient id="sky-night" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0C2A30"/><stop offset="1" stop-color="#0A2328"/></linearGradient></defs><rect width="1440" height="900" fill="url(#sky-night)"/><circle cx="1080" cy="198" r="70" fill="#D5E6E2" opacity="0.85"/><path d="M0 297.0q180-70.0 360 0t360 0 360 0 360 0V900H0z" fill="#103940"/><path d="M0 468.0q180-60.0 360 0t360 0 360 0 360 0V900H0z" fill="#0E3138"/><path d="M115.2 900c-31 -107 31 -199 0 -307s31 -163 0 -251" fill="none" stroke="#2F8F83" stroke-width="26" stroke-linecap="round" opacity="0.55"/><path d="M259.2 900c-22 -78 22 -145 0 -223s22 -118 0 -182" fill="none" stroke="#2F8F83" stroke-width="18" stroke-linecap="round" opacity="0.4"/><path d="M1180.8 900c-36 -118 36 -219 0 -337s36 -179 0 -275" fill="none" stroke="#2F8F83" stroke-width="30" stroke-linecap="round" opacity="0.55"/><path d="M1339.2 900c-24 -87 24 -161 0 -248s24 -132 0 -202" fill="none" stroke="#2F8F83" stroke-width="20" stroke-linecap="round" opacity="0.4"/><path d="M705.6 900c-17 -52 17 -97 0 -148s17 -79 0 -122" fill="none" stroke="#2F8F83" stroke-width="14" stroke-linecap="round" opacity="0.3"/><path d="M0 702.0q180-50.0 360 0t360 0 360 0 360 0V900H0z" fill="#071C21"/><circle cx="418" cy="378" r="7" fill="#6FC3B5" opacity="0.45"/><circle cx="446" cy="342" r="4" fill="#6FC3B5" opacity="0.45"/><circle cx="936" cy="558" r="6" fill="#6FC3B5" opacity="0.45"/><circle cx="950" cy="513" r="3" fill="#6FC3B5" opacity="0.45"/></svg>
+<div style="position: absolute; inset: 0; display: flex; flex-direction: column"><div style="height: 32px; flex: none; background: #000; color: #FFF; display: flex; align-items: center; justify-content: space-between; padding: 0 8px; font-size: 14px; font-weight: 700"><span aria-label="Workspace 1 of 2" style="display: inline-flex; align-items: center; gap: 5px; padding: 0 10px; height: 24px; border-radius: 12px"><span style="width: 26px; height: 7px; border-radius: 4px; background: #FFFFFF"></span><span style="width: 7px; height: 7px; border-radius: 4px; background: rgba(255,255,255,0.5)"></span></span><span style="white-space: pre">Sat 5 Dec  10:24</span><span style="display: inline-flex; gap: 10px; padding: 0 10px"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0"/><circle cx="12" cy="19" r="1"/></svg><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4zM16 9a4 4 0 0 1 0 6"/></svg><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="18" height="10" rx="2"/><path d="M22 11v2"/><rect x="4" y="9" width="11" height="6" rx="1" fill="currentColor" stroke="none"/></svg></span></div></div><div style="position: absolute; left: 150px; top: 92px; width: 860px; height: 560px; border-radius: 14px; overflow: hidden; background: #1D1D20; color: #FFF; box-shadow: 0 10px 40px rgba(0,0,0,0.5); display: flex; flex-direction: column">
+<div style="height: 46px; flex: none; background: #2E2E32; display: flex; align-items: center; gap: 6px; padding: 0 8px">
+<button aria-label="New tab" style="width: 34px; height: 34px; border-radius: 8px; border: 0; background: transparent; color: #FFF; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></button>
+<div style="flex: 1; text-align: center; font-size: 14px; font-weight: 700">alex@harbor:~</div>
+<button aria-label="Main menu" style="width: 34px; height: 34px; border-radius: 8px; border: 0; background: transparent; color: #FFF; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<button aria-label="Close" style="width: 24px; height: 24px; border-radius: 12px; border: 0; background: rgba(255,255,255,0.1); color: #FFF; display: flex; align-items: center; justify-content: center; padding: 0"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div style="flex: 1; padding: 16px 20px; font-family: 'JetBrains Mono', monospace; font-size: 14px; line-height: 1.55; white-space: pre; overflow: hidden">[alex@harbor ~]$ fastfetch
+<span style="display: inline-flex; gap: 28px; vertical-align: top"><span style="display: inline-block; padding-top: 22px; line-height: 1.35"><span style="color: #EAF4F1"> ▄██████▄ </span>
+<span style="color: #EAF4F1">██▀    ▀██</span>
+<span style="color: #EAF4F1">██   </span><span style="color: #F2A541">●</span><span style="color: #EAF4F1">  ██</span>
+<span style="color: #EAF4F1">██▄    ▄██</span>
+<span style="color: #EAF4F1">███████▀  </span>
+<span style="color: #EAF4F1">██        </span>
+<span style="color: #EAF4F1">██        </span>
+<span style="color: #EAF4F1"></span><span style="color: #2F8F83">∿∿∿∿∿∿∿∿∿∿</span></span><span style="display: inline-block"><span style="color: #6FC3B5; font-weight: 600">alex</span>@<span style="color: #6FC3B5; font-weight: 600">harbor</span>
+-----------
+<span style="color: #6FC3B5; font-weight: 600">OS</span>: Pinniped OS Harbor 45 x86_64
+<span style="color: #6FC3B5; font-weight: 600">Image</span>: ghcr.io/pinniped-os/harbor:45
+<span style="color: #6FC3B5; font-weight: 600">Build</span>: 45-20261128
+<span style="color: #6FC3B5; font-weight: 600">Kernel</span>: Linux 7.3.6
+<span style="color: #6FC3B5; font-weight: 600">Uptime</span>: 2 hours, 14 mins
+<span style="color: #6FC3B5; font-weight: 600">Packages</span>: 1873 (rpm), 21 (flatpak)
+<span style="color: #6FC3B5; font-weight: 600">Shell</span>: bash 5.3
+<span style="color: #6FC3B5; font-weight: 600">DE</span>: GNOME
+<span style="color: #6FC3B5; font-weight: 600">Terminal</span>: ptyxis
+
+<span style="color: #98A0C0">███</span><span style="color: #62B56A">███</span><span style="color: #4C7FE0">███</span><span style="color: #E8645A">███</span><span style="color: #A07CE8">███</span><span style="color: #A6DCF2">███</span><span style="color: #B08968">███</span><span style="color: #E3CF4E">███</span></span></span>
+[alex@harbor ~]$ <span style="display: inline-block; width: 9px; height: 17px; background: #FFF; vertical-align: text-bottom"></span></div></div></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":840}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+<script>
+(function(){
+const xdc=document.querySelector('x-dc'), sc=document.querySelector('script[data-dc-script]');
+xdc.style.display='block';
+const h=xdc.querySelector('helmet'); if(h){ while(h.firstChild) document.head.appendChild(h.firstChild); h.remove(); }
+const P=JSON.parse(sc.dataset.props||'{}'), props={}; for(const k in P) if(k[0]!=='$') props[k]=P[k].default;
+const q=new URLSearchParams(location.search); q.forEach((v,k)=>{props[k]=v});
+let render=()=>{};
+class DCLogic{constructor(){this.props=props;this.state={};} setState(p){Object.assign(this.state,p);render();}}
+const Component=new Function('DCLogic',sc.textContent+'\n;return Component;')(DCLogic);
+const inst=new Component(), src=xdc.cloneNode(true);
+const ev=(e,s)=>new Function('s','with(s){return ('+e+')}')(s);
+const sub=(str,s)=>{const m=str.match(/^\s*\{\{([\s\S]*?)\}\}\s*$/); if(m) return ev(m[1],s); return str.replace(/\{\{([\s\S]*?)\}\}/g,(_,e)=>{const v=ev(e,s);return v==null?'':v;});};
+const dyn=(n)=>n.nodeType===1&&(n.outerHTML.includes('{{')||n.querySelector('sc-for,sc-if')||/^sc-/i.test(n.localName));
+function build(n,s,out){
+ if(n.nodeType===3){const v=sub(n.nodeValue,s);out.appendChild(document.createTextNode(v==null?'':String(v)));return;}
+ if(n.nodeType!==1)return;
+ if(!dyn(n)){out.appendChild(n.cloneNode(true));return;}
+ const t=n.localName;
+ if(t==='sc-for'){const l=sub(n.getAttribute('list'),s)||[],as=n.getAttribute('as');l.forEach(it=>{const c=Object.create(s);c[as]=it;n.childNodes.forEach(k=>build(k,c,out));});return;}
+ if(t==='sc-if'){if(sub(n.getAttribute('value'),s))n.childNodes.forEach(k=>build(k,s,out));return;}
+ const el=document.createElementNS(n.namespaceURI,n.localName);
+ for(const a of n.attributes){
+  if(a.name.startsWith('hint-'))continue;
+  if(/^on/.test(a.name)&&a.value.includes('{{')){const f=sub(a.value,s);let e=a.name.slice(2);if(e==='change'&&n.localName==='input')e='input';if(typeof f==='function')el.addEventListener(e,f);continue;}
+  const v=sub(a.value,s);el.setAttribute(a.name,v==null?'':String(v));
+ }
+ n.childNodes.forEach(k=>build(k,s,el));out.appendChild(el);
+}
+render=()=>{const s=Object.assign({},inst.props,inst.renderVals?inst.renderVals():{});const f=document.createDocumentFragment();src.childNodes.forEach(c=>build(c,s,f));
+ const a=document.activeElement,id=a&&a.id,pos=a&&a.selectionStart;xdc.replaceChildren(f);if(id){const e=document.getElementById(id);if(e){e.focus();try{e.setSelectionRange(pos,pos);}catch(_){}}}};
+render();
+})();
+</script>
+</body>
+</html>
