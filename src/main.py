@@ -6,9 +6,10 @@ from col_util import cr
 D = FONT_DISPLAY
 
 def sw(hexv, name, role, dark_text=False, w=1):
-    fg = ABYSS if dark_text else FOAM
-    return (f'<div style="grid-column: span {w}; background: {hexv}; color: {fg}; border: 1px solid {HAIR}; border-radius: 14px; padding: 12px 14px; height: 96px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-end; gap: 2px">'
-            f'<div style="font-weight: 600; font-size: 14px">{name}</div><div style="{FONT_MONO}; font-size: 11px">{hexv} / {role}</div></div>')
+    # The label sits under the chip on Kelp Night, so it passes 4.5:1 whatever the colour.
+    return (f'<div style="grid-column: span {w}; display: flex; flex-direction: column; gap: 6px">'
+            f'<div style="background: {hexv}; border: 1px solid {HAIR}; border-radius: 14px; height: 52px"></div>'
+            f'<div style="font-weight: 600; font-size: 14px; color: {FOAM}">{name}</div><div style="{FONT_MONO}; font-size: 11px; color: {MIST}">{hexv} / {role}</div></div>')
 group = lambda title, inner, cols=6: f'<div style="display: flex; flex-direction: column; gap: 10px">{cap(title)}<div style="display: grid; grid-template-columns: repeat({cols}, minmax(0, 1fr)); gap: 10px">{inner}</div></div>'
 grounds = sw(ABYSS, "Abyss", "deepest ground") + sw(KELP_NIGHT, "Kelp Night", "page ground") + sw(TIDEPOOL, "Tidepool", "cards") + sw(SHOAL, "Shoal", "selected, raised")
 texts = "".join(f'<div style="background: {TIDEPOOL}; border-radius: 14px; padding: 12px 14px; height: 96px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-end; gap: 2px"><div style="font-weight: 600; font-size: 14px; color: {c}">{n}</div><div style="{FONT_MONO}; font-size: 11px; color: {c}">{c} / {r} {cr(c, TIDEPOOL):.1f}:1</div></div>' for c, n, r in ((FOAM, "Foam", "text"), (SPRAY, "Spray", "strong"), (MIST, "Mist", "secondary"), (HAZE, "Haze", "quiet")))
@@ -23,7 +24,7 @@ states = (f'<button style="height: 44px; padding: 0 20px; border-radius: 999px; 
           f'<button style="height: 44px; padding: 0 18px; border-radius: 10px; border: 2px solid {CONTROL}; background: {ABYSS}; color: {FOAM}; font: inherit; font-weight: 600; outline: 3px solid {LANTERN}; outline-offset: 2px">Focused</button>')
 radii = "".join(f'<div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><div style="width: 56px; height: 40px; border: 2px solid {KELP}; border-radius: {r}px"></div><span style="{FONT_MONO}; font-size: 11px; color: {MIST}">{n} {r if r < 999 else "pill"}</span></div>' for n, r in RADII.items())
 
-body = f'''<div style="width: 1280px; min-height: 1330px; box-sizing: border-box; padding: 52px 60px; background: {KELP_NIGHT}; color: {FOAM}; {FONT_UI}; display: flex; flex-direction: column; gap: 26px">
+body = f'''<div style="width: 1280px; min-height: 1350px; box-sizing: border-box; padding: 52px 60px; background: {KELP_NIGHT}; color: {FOAM}; {FONT_UI}; display: flex; flex-direction: column; gap: 26px">
 <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 48px">
 <div style="display: flex; flex-direction: column; gap: 10px; max-width: 760px">{eyebrow("FOUNDATION / DEEP KELP / THE TOKEN SHEET")}
 <h1 style="margin: 0; {D}; font-weight: 700; font-size: 56px; line-height: 1.05; letter-spacing: -0.02em">At home on every shore.</h1>
@@ -45,4 +46,4 @@ body = f'''<div style="width: 1280px; min-height: 1330px; box-sizing: border-box
 <div style="font-size: 15px; line-height: 1.45"><span style="font-weight: 600">Honest.</span> <span style="color: {MIST}">"Booted on a OnePlus 6; the 6T is untested." Status over hype.</span></div></div>
 <div style="display: flex; flex-direction: column; gap: 10px">{cap("SHAPE")}<div style="display: flex; gap: 16px; align-items: flex-end">{radii}</div><div style="font-size: 15px; line-height: 1.5; color: {MIST}">Porthole rings, one swell line, thick round-capped strokes. Corner radii come from this set only. Sea Green sits close to Selkie's teal on purpose: they are sibling projects, and Pinniped is the darker, kelp-toned one.</div></div>
 </div></div>'''
-open("project/Main.dc.html", "w").write(page("Pinniped OS foundation", 1280, 1330, body))
+open("project/Main.dc.html", "w").write(page("Pinniped OS foundation", 1280, 1350, body))

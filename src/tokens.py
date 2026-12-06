@@ -49,7 +49,7 @@ VARIANT = {
     "leopard": ("#E3CF4E", "#E3CF4E"),
     "weddell": ("#D660A6", "#DD7DB6"),
     "caspian": ("#9CC94A", "#9CC94A"),
-    "baikal": ("#3FB2E8", "#3FB2E8"),
+    "baikal": ("#D1E085", "#D1E085"),  # pale ice-lime; was #3FB2E8, too close to KDE Breeze blue
     "bearded": ("#E59AB8", "#E59AB8"),
 }
 vfill = lambda v: VARIANT[v][0]

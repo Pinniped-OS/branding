@@ -79,6 +79,9 @@ inside the P.
 Flat shapes, round caps, no outlines and no drop shadow. The swell is Pip's
 ground on any background.
 
+On light grounds (Foam, white, print), use the `pip-*-on-light.svg` files. Their fur
+and accents are darker, so Pip keeps 3:1 contrast against the background.
+
 ## Colour
 
 All values are in [`tokens/tokens.json`](tokens/tokens.json) and
