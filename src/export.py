@@ -49,10 +49,22 @@ save("wallpapers/kelp-forest-day.svg", L(wallpaper(mode="day", fill=False), 2880
 save("wallpapers/kelp-forest-night.svg", L(wallpaper(fill=False), 2880, 1800), "Kelp forest, night")
 save("wallpapers/kelp-forest-day-portrait.svg", L(wallpaper(mode="day", portrait=True, fill=False), 1080, 2340), "Kelp forest, day, for phones")
 save("wallpapers/kelp-forest-night-portrait.svg", L(wallpaper(portrait=True, fill=False), 1080, 2340), "Kelp forest, night, for phones")
-for v in ("ringed", "hooded", "leopard"): save(f"wallpapers/kelp-forest-{v}.svg", L(wallpaper(vfill(v), fill=False), 2880, 1800), f"Kelp forest, {V[v][0]} tint")
+for v in ("ringed", "hooded", "leopard"):
+    n = V[v][0]
+    save(f"wallpapers/kelp-forest-{v}.svg", L(wallpaper(vfill(v), fill=False), 2880, 1800), f"Kelp forest, {n} tint")
+    save(f"wallpapers/kelp-forest-{v}-day.svg", L(wallpaper(vfill(v), mode="day", fill=False), 2880, 1800), f"Kelp forest, day, {n} tint")
+    save(f"wallpapers/kelp-forest-{v}-portrait.svg", L(wallpaper(vfill(v), portrait=True, fill=False), 1080, 2340), f"Kelp forest, {n} tint, for phones")
+    save(f"wallpapers/kelp-forest-{v}-day-portrait.svg", L(wallpaper(vfill(v), mode="day", portrait=True, fill=False), 1080, 2340), f"Kelp forest, day, {n} tint, for phones")
 
 # The app icon with the small cut, for 24px and below.
 save("logo/app-icon-small.svg", f'<svg width="256" height="256" viewBox="0 0 256 256"><rect width="256" height="256" rx="60" fill="#071C21"/><g transform="translate(28 28) scale(2.0833)">' + re.search(r"<svg[^>]*>(.*)</svg>", glyph("S", 96)).group(1) + "</g></svg>", "Pinniped OS app icon, small-size cut")
+
+# The symbolic icon (hicolor/symbolic/apps) and the fastfetch logo, both from the small cut.
+from smallcut import symbolic, ART
+save("logo/pinniped-os-symbolic.svg", symbolic(), "Pinniped OS")
+os.makedirs(os.path.join(OUT, "terminal"), exist_ok=True)
+open(os.path.join(OUT, "terminal", "fastfetch.txt"), "w").write(ART); print("terminal/fastfetch.txt")
+open(os.path.join(OUT, "terminal", "pinniped.txt"), "w").write(ART.replace("$1", "").replace("$2", "")); print("terminal/pinniped.txt")
 
 import tokens as TK
 from tokens_out import write as write_tokens
