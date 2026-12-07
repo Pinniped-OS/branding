@@ -42,7 +42,7 @@ jobs:
           walls = [f[:-4] for f in os.listdir("wallpapers") if f.endswith(".svg")]
           for w in walls:
               open(f"dist/wallpapers/{w}.png", "rb")  # every wallpaper has a PNG
-          for f in ("LICENSE.md", "TRADEMARKS.md", "LICENSES/MIT.txt"):
+          for f in ("LICENSE.md", "TRADEMARKS.md", "LICENSES/MIT.txt", "LICENSES/CC-BY-SA-4.0.txt"):
               open("dist/" + f, "rb")
           d = open("dist/favicon.ico", "rb").read()
           assert d[:4] == b"\0\0\1\0" and d[4] == 3, "favicon.ico should hold 3 images"
