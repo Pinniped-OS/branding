@@ -1,4 +1,4 @@
-"""Rasterise the SVG sources into dist/: PNG app icons, favicon.ico, the social card and Pip.
+"""Rasterise the SVG sources into dist/: PNG app icons, favicon.ico, the social card, Pip, the wallpapers and the Plymouth theme.
 
 Needs rsvg-convert (librsvg). CI runs this and publishes dist/ with each release;
 the PNGs aren't committed, because their bytes depend on the librsvg version.
@@ -42,6 +42,18 @@ for mood in ("hello", "wave", "lantern", "oops", "snooze"):
     for s in (256, 512):
         png(f"mascot/pip-{mood}.svg", f"{DIST}/mascot/pip-{mood}-{s}.png", s)
         png(f"mascot/pip-{mood}-on-light.svg", f"{DIST}/mascot/pip-{mood}-on-light-{s}.png", s)
+
+import re
+for f in sorted(os.listdir(os.path.join(ROOT, "wallpapers"))):
+    if f.endswith(".svg"):
+        w, h = re.search(r'width="(\d+)" height="(\d+)"', open(os.path.join(ROOT, "wallpapers", f)).read()).groups()
+        png(f"wallpapers/{f}", f"{DIST}/wallpapers/{f[:-4]}.png", w, h)
+
+# The licence files, so the zip is complete on its own.
+for f in ("LICENSE.md", "TRADEMARKS.md", "LICENSES"):
+    src = os.path.join(ROOT, f)
+    (shutil.copytree if os.path.isdir(src) else shutil.copy)(src, os.path.join(DIST, f))
+    print(f"dist/{f}")
 
 # The Plymouth theme: the script and .plymouth file from plymouth/pinniped/,
 # with its images rendered at 3x so the script can scale them down for any screen.

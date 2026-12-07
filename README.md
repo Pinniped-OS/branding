@@ -11,10 +11,11 @@ one place. To see every asset on one page, open [`preview.html`](preview.html).
 
 | Folder | What's in it |
 | --- | --- |
-| [`logo/`](logo/) | The Spyhop mark, the small-size cut for 24px and below, on-light and one-colour versions, app icons, the favicon, and the lockups |
+| [`logo/`](logo/) | The Spyhop mark, the small-size cut for 24px and below, on-light and one-colour versions, app icons, the favicon, the lockups, and a 16px symbolic icon |
 | [`mascot/`](mascot/) | Pip, a harbor seal, in five moods |
 | [`variants/`](variants/) | One badge per seal: eight shipped and four planned |
-| [`wallpapers/`](wallpapers/) | The kelp forest: day, night, portrait for phones, and Ringed, Hooded and Leopard tints |
+| [`wallpapers/`](wallpapers/) | The kelp forest: day and night, landscape and portrait for phones, in Sea Green and the Ringed, Hooded and Leopard tints. Releases carry them as PNG too |
+| [`terminal/`](terminal/) | The mark as terminal art: [`fastfetch.txt`](terminal/fastfetch.txt) for fastfetch, with `$1` for Foam and `$2` for Sea Green, and plain [`pinniped.txt`](terminal/pinniped.txt) |
 | [`badges/`](badges/) | README badges: one per seal, device status, and cosign signing |
 | [`social/`](social/) | The 1200×630 social card for link previews |
 | [`tokens/`](tokens/) | Design tokens as [JSON](tokens/tokens.json) (W3C design tokens format) and [CSS custom properties](tokens/tokens.css) |

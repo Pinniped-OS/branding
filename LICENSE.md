@@ -2,7 +2,7 @@
 
 | Files | Licence |
 | --- | --- |
-| `logo/`, `mascot/`, `variants/`, `badges/`, `social/`, `wallpapers/`, `design/`, `preview.html`, release PNG and ICO files | [Creative Commons Attribution-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-sa/4.0/legalcode) (CC BY-SA 4.0) |
+| `logo/`, `mascot/`, `variants/`, `badges/`, `social/`, `wallpapers/`, `terminal/`, `design/`, `preview.html`, release PNG and ICO files | [Creative Commons Attribution-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-sa/4.0/legalcode) (CC BY-SA 4.0) |
 | `src/`, `.github/`, `tokens/`, `plymouth/` (the theme's script; its images are artwork) | [MIT](LICENSES/MIT.txt) |
 | `fonts/Sora[wght].ttf` | [SIL Open Font License 1.1](fonts/OFL.txt), Copyright 2019 The Sora Project Authors |
 
