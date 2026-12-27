@@ -12,7 +12,7 @@ V = {
  "leopard": ("Leopard", VARIANT["leopard"][0], "Steam game mode", "handheld, TV"),
  "weddell": ("Weddell", VARIANT["weddell"][0], "Lomiri, Debian line", "planned, factory#179"),
  "caspian": ("Caspian", VARIANT["caspian"][0], "LuneOS card shell", "planned, factory#101"),
- "baikal": ("Baikal", VARIANT["baikal"][0], "Watch shell, on AsteroidOS", "research, watch"),
+ "baikal": ("Baikal", VARIANT["baikal"][0], "AsteroidOS watch shell, Debian line", "research, watch, factory#398"),
  "bearded": ("Bearded", VARIANT["bearded"][0], "Immersive XR", "research, XR headset, factory#15"),
 }
 SHIPPED = ["monk", "harbor", "ringed", "hooded", "ribbon", "harp", "elephant", "leopard"]
