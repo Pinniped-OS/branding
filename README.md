@@ -13,7 +13,7 @@ one place. To see every asset on one page, open [`preview.html`](preview.html).
 | --- | --- |
 | [`logo/`](logo/) | The Spyhop mark, the small-size cut for 24px and below, on-light and one-colour versions, app icons, the favicon, the lockups, and a 16px symbolic icon |
 | [`mascot/`](mascot/) | Pip, a harbor seal, in five moods |
-| [`variants/`](variants/) | One badge per seal: eight shipped and four planned |
+| [`variants/`](variants/) | One badge per seal: eleven published, four planned and one reserved |
 | [`wallpapers/`](wallpapers/) | The kelp forest: day and night, landscape and portrait for phones, in Sea Green and the Ringed, Hooded and Leopard tints. Releases carry them as PNG too |
 | [`terminal/`](terminal/) | The mark as terminal art: [`fastfetch.txt`](terminal/fastfetch.txt) for fastfetch, with `$1` for Foam and `$2` for Sea Green, and plain [`pinniped.txt`](terminal/pinniped.txt) |
 | [`badges/`](badges/) | README badges: one per seal, device status, and cosign signing |
@@ -50,10 +50,17 @@ The full rules for the mark, seals, Pip, colour, type and voice are in
 | <img src="variants/harp.svg" width="40" alt=""> | Harp | Plasma Mobile |
 | <img src="variants/elephant.svg" width="40" alt=""> | Elephant | Plasma Bigscreen |
 | <img src="variants/leopard.svg" width="40" alt=""> | Leopard | Steam game mode |
-| <img src="variants/weddell.svg" width="40" alt=""> | Weddell | Planned |
-| <img src="variants/caspian.svg" width="40" alt=""> | Caspian | Planned |
-| <img src="variants/baikal.svg" width="40" alt=""> | Baikal | Planned |
-| <img src="variants/bearded.svg" width="40" alt=""> | Bearded | Planned |
+| <img src="variants/caspian.svg" width="40" alt=""> | Caspian | LuneOS card shell (experimental) |
+| <img src="variants/weddell.svg" width="40" alt=""> | Weddell | Lomiri, on Debian (experimental) |
+| <img src="variants/baikal.svg" width="40" alt=""> | Baikal | AsteroidOS watch shell, on Debian, inside Selkie (experimental) |
+| <img src="variants/nanophoca.svg" width="40" alt=""> | Nanophoca | Planned: classic desktop, on NugDesk |
+| <img src="variants/acrophoca.svg" width="40" alt=""> | Acrophoca | Planned: mid-90s style, on Xfce |
+| <img src="variants/enaliarctos.svg" width="40" alt=""> | Enaliarctos | Planned: workstation style, on wlmaker |
+| <img src="variants/kawas.svg" width="40" alt=""> | Kawas | Planned: early-2000s style, on KDE Plasma |
+| <img src="variants/bearded.svg" width="40" alt=""> | Bearded | Reserved: XR runs on Harbor for now |
+
+The retro desktops take fossil pinnipeds. Their badges have beds of rock behind
+the head, and stone colours.
 
 A badge is never smaller than 32px and never appears without its seal's name.
 Colour marks a seal and nothing else.
