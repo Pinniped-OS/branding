@@ -59,6 +59,8 @@ Each image is a seal, with a badge in [`variants/`](variants/) and a colour.
 - **Colour on dark grounds:** use the seal's `text` colour from the tokens for its name. It passes 4.5:1 on Tidepool.
 - **Colour on light grounds:** set seal names and tags in Abyss.
 - **One family:** Harbor's badge is Pip's own face. The other badges are Pip's relatives, drawn with Pip's eyes and muzzle and seen through a porthole.
+- **Fossil seals:** the seals for retro desktops (Nanophoca, Acrophoca, Enaliarctos and Kawas) are named for fossil pinnipeds. Their badges have two beds of rock behind the head, and a stone colour. No other seal uses the rock.
+- **Retro, not a copy:** a fossil seal's badge, colour and artwork are Pinniped's own. Don't add the logos, icons, startup screens or colours of the system its desktop recalls, and don't name that system in the product.
 
 ## Pip
 

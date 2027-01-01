@@ -50,7 +50,7 @@ dialog = f'''<div style="position: absolute; inset: 46px 0 0; background: {ADW["
 win = f'''<div style="position: absolute; left: 120px; top: 64px; width: 1040px; height: 704px; border-radius: 14px; overflow: hidden; background: {ADW["win"]}; color: {ADW["fg"]}; box-shadow: 0 10px 40px rgba(0,0,0,0.5); display: flex; flex-direction: column">
 {headerbar("System Image")}{main}{dialog}</div>'''
 upd = framed(f'''<div style="width: 1280px; height: 800px; position: relative; overflow: hidden; background: {KELP_NIGHT}; color: #FFF; {FONT_UI}">{wallpaper()}
-<div style="position: absolute; inset: 0; display: flex; flex-direction: column">{gnome_bar()}</div>{win}</div>''', 1280, "System Image app, no tracking issue yet")
+<div style="position: absolute; inset: 0; display: flex; flex-direction: column">{gnome_bar()}</div>{win}</div>''', 1280, "System Image app: factory#236")
 open("project/Updates.dc.html", "w").write(page("System Image app on Harbor", 1280, 840, upd))
 
 # ---------- Phone first run: step 1 of 5
@@ -76,7 +76,7 @@ pupd = phone(f'''{phosh_bar(dark=True)}
 {group("Running now", [row(f'Build {mono("45-20261121")}', first=True, suffix=f'<span style="{M}; font-weight: 600; font-size: 13px">hooded:45-sdm845</span>'), row("Signature", suffix='<span style="font-size: 14px">Verified</span>')])}
 {group("The update you left", [row(f'Build {mono("45-20261205")}', "Stays on disk. It won't install again unless you ask.", first=True)])}
 </div></div>{home_bar()}''', wp=False)
-open("project/PhoneUpdate.dc.html", "w").write(page("Hooded after a rollback", 390, 914, framed(pupd, 390, "System Image app: no tracking issue yet")))
+open("project/PhoneUpdate.dc.html", "w").write(page("Hooded after a rollback", 390, 914, framed(pupd, 390, "System Image app: factory#236")))
 
 # ---------- README badges and the social card
 def badge(l, r, bg, fg=ABYSS, bd=None, sty="solid"):

@@ -63,7 +63,7 @@ lock2 = phone(f'''{phosh_bar()}
 <div style="margin-top: auto; width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px 22px">{pad}
 <button style="height: 64px; border: 0; background: transparent; color: #FFF; font: inherit; font-size: 15px">Emergency</button>{key("0", "+")}<button aria-label="Delete" style="height: 64px; border: 0; background: transparent; color: #FFF; display: flex; align-items: center; justify-content: center">{ic(ICON["del"], 26)}</button></div>
 </div>{home_bar()}''')
-plock = framed(f'<div style="display: flex; gap: 40px">{lock1}{lock2}</div>', 820, "The update notice comes from the System Image app: no tracking issue yet")
+plock = framed(f'<div style="display: flex; gap: 40px">{lock1}{lock2}</div>', 820, "The update notice as the System Image app would show it: factory#236")
 open("project/PhoneLock.dc.html", "w").write(page("Hooded lock screen and keypad", 820, 884, plock))
 
 # ---------- Phone home (Phosh): the app overview, and quick settings pulled down
@@ -110,5 +110,5 @@ term = f'''<div style="position: absolute; left: 150px; top: 92px; width: 860px;
 <span style="display: inline-flex; gap: 28px; vertical-align: top"><span style="display: inline-block; padding-top: 22px; line-height: 1.35">{logo}</span><span style="display: inline-block">{info}</span></span>
 [alex@harbor ~]$ <span style="display: inline-block; width: 9px; height: 17px; background: #FFF; vertical-align: text-bottom"></span></div></div>'''
 desk = framed(f'''<div style="width: 1280px; height: 800px; position: relative; overflow: hidden; background: {KELP_NIGHT}; color: #FFF; {FONT_UI}">{wallpaper()}
-<div style="position: absolute; inset: 0; display: flex; flex-direction: column">{gnome_bar()}</div>{term}</div>''', 1280, "fastfetch, its logo and the wallpaper aren't in the image yet; no tracking issue")
+<div style="position: absolute; inset: 0; display: flex; flex-direction: column">{gnome_bar()}</div>{term}</div>''', 1280, "fastfetch shows the mark today; the wallpaper is a proposal: factory#233")
 open("project/Desktop.dc.html", "w").write(page("Harbor desktop and terminal", 1280, 840, desk))

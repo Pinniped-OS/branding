@@ -51,6 +51,11 @@ VARIANT = {
     "caspian": ("#9CC94A", "#9CC94A"),
     "baikal": ("#D1E085", "#D1E085"),  # pale ice-lime; was #3FB2E8, too close to KDE Breeze blue
     "bearded": ("#E59AB8", "#E59AB8"),
+    # The fossil seals, for the retro desktops: stone colours.
+    "nanophoca": ("#E8CCBC", "#E8CCBC"),    # sandstone
+    "acrophoca": ("#827832", "#ACA576"),    # shale
+    "enaliarctos": ("#B45A6E", "#D29FAB"),  # garnet
+    "kawas": ("#BEA0E6", "#BEA0E6"),        # amethyst
 }
 vfill = lambda v: VARIANT[v][0]
 vtext = lambda v: VARIANT[v][1]

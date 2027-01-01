@@ -44,6 +44,14 @@
   --pinniped-color-seal-baikal-text: #D1E085;
   --pinniped-color-seal-bearded-fill: #E59AB8;
   --pinniped-color-seal-bearded-text: #E59AB8;
+  --pinniped-color-seal-nanophoca-fill: #E8CCBC;
+  --pinniped-color-seal-nanophoca-text: #E8CCBC;
+  --pinniped-color-seal-acrophoca-fill: #827832;
+  --pinniped-color-seal-acrophoca-text: #ACA576;
+  --pinniped-color-seal-enaliarctos-fill: #B45A6E;
+  --pinniped-color-seal-enaliarctos-text: #D29FAB;
+  --pinniped-color-seal-kawas-fill: #BEA0E6;
+  --pinniped-color-seal-kawas-text: #BEA0E6;
   --pinniped-status-booted-label: "Booted on hardware";
   --pinniped-status-booted-fill: #EAF4F1;
   --pinniped-status-booted-text: #071C21;

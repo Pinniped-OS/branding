@@ -31,7 +31,7 @@ ringed = f'''<div style="width: 1280px; height: 800px; position: relative; overf
 <button aria-label="Application Launcher" aria-expanded="true" style="width: 44px; height: 44px; border-radius: 4px; border: 0; background: rgba(61,174,233,0.25); display: flex; align-items: center; justify-content: center">{glyph("A", 32)}</button>{task("folder")}{task("term")}{task("bag")}{task("gear", True)}
 <span style="margin-left: auto; display: flex; align-items: center; gap: 14px; font-size: 13px; padding-right: 8px">{ic(ICON["wifi"], 18)}{ic(ICON["vol"], 18)}<span style="text-align: center; line-height: 1.3"><span style="display: block">10:24</span><span style="display: block; font-size: 12px; color: {B["dim"]}">05/12/2026</span></span></span></div>
 <div style="position: absolute; right: 12px; bottom: 60px; width: 380px">{notify("Update ready", "ringed:45 finishes installing when you restart.", bg="rgba(32,35,38,0.97)", action="Restart")}</div></div>'''
-ringed = framed(ringed, 1280, "Plasma as Ringed ships it; System Image, its notice and the wallpaper are proposals, no tracking issue yet")
+ringed = framed(ringed, 1280, "Plasma as Ringed ships it; System Image, its notice and the wallpaper are proposals: factory#236, factory#233")
 open("project/Ringed.dc.html", "w").write(page("Ringed Plasma desktop", 1280, 840, ringed))
 
 # ---------- Harp: Plasma Mobile's Folio home, Breeze blue.
@@ -46,7 +46,7 @@ harp = phone(f'''<div style="height: 30px; flex: none; display: flex; align-item
 <div style="margin-top: auto">{notify("Update ready", "harp:45 finishes installing when you restart.", bg="rgba(32,35,38,0.92)", action="Restart")}</div>
 <div style=" display: flex; justify-content: space-around; background: rgba(32,35,38,0.75); border-radius: 22px; padding: 12px 8px; margin-bottom: 12px">{"".join(hb(*a, lab=False) for a in pm_apps[:4])}</div></div>
 <div style="height: 48px; flex: none; background: rgba(0,0,0,0.6); display: flex; justify-content: space-around; align-items: center">{navb("Task switcher", "tasks")}{navb("Home", "home")}{navb("Close app", "close")}</div>''', tint=vfill("harp"))
-open("project/Harp.dc.html", "w").write(page("Harp Plasma Mobile home", 390, 914, framed(harp, 390, "System Image app and notice: no tracking issue yet")))
+open("project/Harp.dc.html", "w").write(page("Harp Plasma Mobile home", 390, 914, framed(harp, 390, "System Image app and notice: factory#236")))
 
 # ---------- Elephant: Plasma Bigscreen at 1080p, scaled. Breeze blue focus, as stock.
 def tvt(i, l, focus=False):
@@ -61,7 +61,7 @@ elephant = f'''<div style="width: 1280px; height: 720px; position: relative; ove
 {row("Settings", tvt("wifi", "Network") + tvt("gear", "Display and audio") + tvt("pkg", "System Image") + "<div></div><div></div>")}
 </div>
 <div style="position: absolute; right: 64px; bottom: 36px; width: 440px">{notify("Update ready", "elephant:45 finishes installing the next time the TV restarts.", bg="rgba(32,35,38,0.95)", action="Restart")}</div></div>'''
-elephant = framed(elephant, 1280, "Bigscreen's browser and media player wait on packages#7; System Image has no issue yet")
+elephant = framed(elephant, 1280, "Bigscreen's browser and media player wait on packages#7; System Image: factory#236")
 open("project/Elephant.dc.html", "w").write(page("Elephant Bigscreen home", 1280, 760, elephant))
 
 # ---------- Leopard: boots straight into Steam. Pinniped only owns the splash.
